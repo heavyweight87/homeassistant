@@ -1,0 +1,79 @@
+shutters_script:
+  alias: Shutters Script
+  mode: single
+  fields:
+    position:
+      description: Target position (0–100). Used when action is omitted or set to
+        "set".
+    action:
+      description: set | open | close | stop
+    area:
+      description: Optional area name/slug (e.g., "Living Room" or living_room)
+    label1:
+      description: Optional label name for AND filtering (e.g., Shutters)
+    label2:
+      description: Optional second label for AND filtering (e.g., Living Room)
+    group:
+      description: Optional cover group entity_id (e.g., cover.living_room_shutters)
+    entities:
+      description: Optional explicit list of entity_ids (overrides others if provided)
+  sequence:
+  - variables:
+      list_from_group: "{{ (expand(group) | map(attribute='entity_id') | list)\n   if
+        (group is defined and group) else [] }}"
+      list_from_area: "{{ area_entities(area) | list\n   if (area is defined and area)
+        else [] }}"
+      list_from_label1: "{{ label_entities(label1) | list\n   if (label1 is defined
+        and label1) else [] }}"
+      list_from_label2: "{{ label_entities(label2) | list\n   if (label2 is defined
+        and label2) else [] }}"
+      list_from_entities: '{{ entities if (entities is defined and entities) else
+        [] }}'
+      both_labels: '{{ (label1 is defined and label1) and (label2 is defined and label2)
+        }}'
+      union_all: "{{ (list_from_group or []) + (list_from_area or []) +\n   (list_from_label1
+        or []) + (list_from_label2 or []) +\n   (list_from_entities or []) }}"
+      candidates: "{% if both_labels %}\n  {% set l1 = list_from_label1 or [] %}\n
+        \ {% set l2 = list_from_label2 or [] %}\n  {% set inter = [] %}\n  {% for
+        e in l1 %}\n    {% if e in l2 %}\n      {% set inter = inter + [e] %}\n    {%
+        endif %}\n  {% endfor %}\n  {{ inter }}\n{% else %}\n  {{ union_all }}\n{%
+        endif %}"
+      targets: '{{ candidates | select(''match'', ''^cover\\.'') | unique | list }}'
+      moving: "{% set m = false %} {% for e in targets %}\n  {% if states(e) in ['opening','closing']
+        %}\n    {% set m = true %}\n  {% endif %}\n{% endfor %} {{ m }}"
+      _position: '{{ (position | int(0)) if (position is defined and pct is not none)
+        else 75 }}'
+  - condition: template
+    value_template: '{{ targets | length > 0 }}'
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ moving or (action|default(''set'')) == ''stop'' }}'
+      sequence:
+      - target:
+          entity_id: '{{ targets }}'
+        action: cover.stop_cover
+        data: {}
+    - conditions:
+      - condition: template
+        value_template: '{{ (action|default(''set'')) == ''open'' }}'
+      sequence:
+      - target:
+          entity_id: '{{ targets }}'
+        action: cover.open_cover
+        data: {}
+    - conditions:
+      - condition: template
+        value_template: '{{ (action|default(''set'')) == ''close'' }}'
+      sequence:
+      - target:
+          entity_id: '{{ targets }}'
+        action: cover.close_cover
+        data: {}
+    default:
+    - target:
+        entity_id: '{{ targets }}'
+      data:
+        position: '{{ _position }}'
+      action: cover.set_cover_position
+  description: ''

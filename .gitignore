@@ -1,0 +1,23 @@
+# Home Assistant
+.secrets
+secrets.yaml
+cloud.yaml
+.cloud/
+.storage/
+home-assistant_v2.db
+*.db
+*.db-shm
+*.db-wal
+home-assistant.log*
+tts/
+deps/
+backup/
+# HACS cache/metadata lives in .storage (already ignored)
+# If you prefer not to vendor HACS downloads:
+# custom_components/*/
+# !custom_components/your_custom_component/
+# Python cache/bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd

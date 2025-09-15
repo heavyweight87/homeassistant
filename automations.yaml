@@ -1,0 +1,578 @@
+- id: '1746614618398'
+  alias: מחליף קריאה ימין הורים
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.gp3_entrance_3
+      - switch.gp9_window_right
+- id: '1746615180701'
+  alias: מחליף מרכז הורים
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.gp3_entrance
+      - switch.gp9_window_right_4
+      - switch.gp9_small_window_4
+- id: '1746615262690'
+  alias: מחליף קריאה שמאל
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.gp3_entrance_2
+      - switch.gp9_small_window
+- id: '1746615364654'
+  alias: מחלוף ספוטים - חדר 3
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.gp9_entrance_3
+      - switch.gp3_5
+- id: '1746615420419'
+  alias: מחלוף תאורה מרכזי- חדר 3
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.gp9_entrance
+      - switch.gp3_3_3
+- id: '1746615621320'
+  alias: 'כיבוי חדר3 '
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.gp9_entrance_12
+    to: 'on'
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      label_id: khdr_3
+  mode: single
+- id: '1746616661343'
+  alias: מחלוף תאורה מרכזי- חדר 2
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.gp9_window_4
+      - switch.gp3_entry
+- id: '1746620336272'
+  alias: מחליף ספוטים מבואה
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.gp9_entry_wc_4
+      - switch.gp3_1
+- id: '1746626901981'
+  alias: כיבוי כללי
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.gp9_l_light_11
+    to: 'on'
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      label_id:
+      - khdr_3
+      - khdr_1
+      - mbr
+      - khdr2
+      - khvts
+      - mtbkh
+      - slvn
+      - msdrvn
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 3
+      milliseconds: 0
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      device_id:
+      - b21ccdb9a8784dfa6373094b9ee2502f
+      - 908ed8ff83b5f1f04949933177e129ef
+      - f7b19cb46cfd5e6cfa950df3b5568435
+      - ea5d196135b071519854ddcdf985c35c
+      - d7eec3ec6c2da4b535f13a3bab088884
+      - dd95be38cbd1d51b429660fdb6f32f2a
+      entity_id:
+      - switch.gp9_light_r
+      - switch.gp9_light_r_3
+      - switch.gp9_light_r_4
+      - switch.gp9_light_r_5
+      - switch.gp9_light_r_6
+      - switch.gp9_light_r_7
+      - switch.gp9_dining
+      - switch.gp9_dining_3
+      - switch.gp9_dining_4
+      - switch.gp9_dining_5
+      - switch.gp9_dining_6
+      - switch.gp9_dining_13
+      - switch.gp9_entry_wc
+      - switch.gp9_entry_wc_3
+      - switch.gp9_entry_wc_4
+      - switch.gp9_entry_wc_5
+      - switch.gp9_l_light
+      - switch.gp9_l_light_3
+      - switch.gp9_l_light_4
+      - switch.gp9_l_light_5
+      - switch.gp9_l_light_6
+  mode: single
+- id: '1747055342033'
+  alias: סגירת תריסים - חדר 1
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.node_32_13
+    to: 'on'
+  conditions: []
+  actions:
+  - action: cover.close_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.node_32_10
+      - cover.node_32_9
+  mode: single
+- id: '1747056644438'
+  alias: סגירת תריסים- חדר2
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.gp9_intrance_dopwn_11
+    to: 'on'
+  conditions: []
+  actions:
+  - action: cover.close_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.gp9_window_10
+      - cover.gp9_intrance_dopwn
+      - cover.gp9_intrance_dopwn_10
+      - cover.gp9_intrance_dopwn_9
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 5
+      milliseconds: 0
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id: switch.gp9_intrance_dopwn_11
+  mode: restart
+- id: '1747056763087'
+  alias: כיבוי חדר 2
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.gp9_window_5
+    to: 'on'
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - switch.gp9_window
+      - switch.gp9_window_3
+      - switch.gp9_window_4
+      - switch.gp9_window_5
+      - switch.gp9_window_10
+      - switch.gp3_entry
+      - switch.gp3_entry_2
+      - switch.gp3_entry_3
+  mode: single
+- id: '1747058185668'
+  alias: מחליף מאוורר חדר 2
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.gp9_window_3
+      - switch.gp3_entry_2
+- id: '1747059805180'
+  alias: Living Room Center Light Link
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.living_room_center
+      - switch.living_room_center_twin
+- id: '1747059834412'
+  alias: ספוטים סלון
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.gp9_light_r_5
+      - switch.gp3
+- id: '1747060213148'
+  alias: סגירת כללי לכל תריסים
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.gp9_l_light_12
+    to: 'on'
+  conditions: []
+  actions:
+  - action: cover.close_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.gp9_r_shutter
+      - cover.gp9_kitchen_10
+      - cover.gp9_r_shutter_10
+      - cover.gp9_shutter
+      - cover.gp9_shutter_10
+      - cover.gp9_r_shutter_9
+      - cover.gp9_shutter_9
+      - cover.gp9_light_r_10
+      - cover.gp9_dining_10
+      - cover.gp9_entrance_10
+  - action: cover.close_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.gp9_intrance_dopwn
+      - cover.gp9_intrance_dopwn_10
+      - cover.gp9_window_10
+      - cover.gp9_intrance_dopwn_9
+      - cover.gp9_entry_wc_10
+      - cover.gp9_l_light_10
+      - cover.gp9_entrance_9
+      - cover.gp9_wc_10
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 5
+      milliseconds: 0
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id: switch.gp9_l_light_12
+  - action: automation.trigger
+    metadata: {}
+    data:
+      skip_condition: true
+    target:
+      entity_id:
+      - automation.sgyrt_trysym_khdr_1
+      - automation.sgyrt_trysym_khdr2
+      - automation.sgyrt_rtysym_slvn
+      - automation.sgyrt_mtbkh
+      - automation.sgyrt_trysym_hvrym
+  mode: restart
+- id: '1747061454539'
+  alias: סגירת מטבח
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.gp9_r_shutter_11
+    to: 'on'
+  conditions: []
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - light.gp9_kitchen_10
+      - light.gp9_r_shutter
+      - light.gp9_l_light_10
+      - light.gp9_r_shutter_10
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 5
+      milliseconds: 0
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id: switch.gp9_r_shutter_11
+  mode: restart
+- id: '1756059047541'
+  alias: office-wall-light
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.office_wall_light
+      - switch.node_32_12
+- id: '1756713900513'
+  alias: Living Room Close All Shutters Automation
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.gp9_shutter_11
+    to: 'on'
+  conditions: []
+  actions:
+  - action: cover.close_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.gp9_shutter_9
+      - cover.gp9_shutter
+      - cover.gp9_shutter_10
+      - cover.gp9_light_r_10
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id: switch.gp9_shutter_11
+  mode: single
+- id: '1756718166723'
+  alias: תרחיש חוץ מרפסת
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.gp9_dining_3
+    to: 'on'
+  conditions: []
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - switch.gp9_entrance_left_3
+      - switch.gp9_light_r_3
+  mode: single
+- id: '1756718198676'
+  alias: תרחיש חוץ מרפסת
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.gp9_dining_3
+    to: 'off'
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id: switch.gp9_light_r_3
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id: switch.gp9_entrance_left_3
+  mode: single
+- id: '1756720964842'
+  alias: מחליף מטבח ספוטים
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.gp9_kitchen_4
+      - switch.gp3_kitchen_2
+- id: '1756721043074'
+  alias: מחליף קיר חוץ מטבח
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.gp9_kitchen_5
+      - switch.gp9_dining
+- id: '1756723604632'
+  alias: office lights off
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.node_32_11
+    to: 'on'
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - switch.node_32_3
+      - switch.gp3_2_5
+      - switch.gp3_4
+      - switch.node_32_11
+  mode: single
+- id: '1756724533150'
+  alias: מחליף קיר מרפסת סלון חדר הורים
+  description: ''
+  use_blueprint:
+    path: aderusha/link_multiple_devices.yaml
+    input:
+      linked_entities:
+      - switch.gp9_entrance_left_11
+      - switch.gp9_light_r_3
+- id: '1756724920683'
+  alias: סגירת תריסים הורים
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.gp9_small_window_5
+    - switch.gp9_window_right_5
+    to: 'on'
+  conditions: []
+  actions:
+  - action: cover.close_cover
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - cover.gp9_window_right_10
+      - cover.gp9_small_window_10
+      - cover.gp9_entrance_left_10
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - switch.gp9_window_right_5
+      - switch.gp9_small_window_5
+  mode: single
+- id: '1756724995955'
+  alias: כיבוי חדר הורים
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.gp9_window_right_3
+    - switch.gp9_small_window_3
+    to: 'on'
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      label_id: mbr
+  mode: single
+- id: '1756728381912'
+  alias: כיבוי מקלחת הוריםפ
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.gp9_shower_11
+    to: 'on'
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - switch.gp9_shower
+      - switch.gp9_shower_5
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 0
+      milliseconds: 200
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - switch.gp9_shower_4
+      - switch.gp9_shower_11
+  mode: single
+- id: '1756734038839'
+  alias: נפח מסדרון
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.npkh_tqshvrt
+    to: 'off'
+    for:
+      hours: 0
+      minutes: 20
+      seconds: 0
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    data: {}
+    target:
+      entity_id:
+      - switch.gp3_4shower_6
+      - switch.gp3_4shower
+  mode: single
+- id: open_shutters_75
+  alias: Living Room Open Shutters 25% Automation
+  triggers: []
+  actions:
+  - target:
+      entity_id:
+      - cover.gp9_shutter_9
+      - cover.gp9_shutter
+      - cover.gp9_shutter_10
+      - cover.gp9_light_r_10
+    data:
+      position: 75
+    action: cover.set_cover_position
+  initial_state: true
+  mode: single
+- id: open_shutters_75
+  alias: Living Room Open Shutters 25% Automation
+  triggers: []
+  conditions: []
+  actions:
+  - target:
+      entity_id:
+      - cover.gp9_shutter_9
+      - cover.gp9_shutter
+      - cover.gp9_shutter_10
+      - cover.gp9_light_r_10
+    data:
+      position: 75
+    action: cover.set_cover_position
+  initial_state: true
+  mode: single

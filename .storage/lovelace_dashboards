@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace_dashboards",
+  "data": {
+    "items": [
+      {
+        "id": "dashboard_security",
+        "show_in_sidebar": true,
+        "icon": "mdi:security",
+        "title": "Security",
+        "require_admin": false,
+        "mode": "storage",
+        "url_path": "dashboard-security"
+      },
+      {
+        "id": "dashboard_main",
+        "show_in_sidebar": true,
+        "icon": "mdi:home",
+        "title": "Main",
+        "require_admin": false,
+        "mode": "storage",
+        "url_path": "dashboard-main"
+      }
+    ]
+  }
+}

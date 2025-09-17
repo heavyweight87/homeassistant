@@ -1,0 +1,627 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_main",
+  "data": {
+    "config": {
+      "decluttering_templates": {
+        "room_strip_with_shutters": {
+          "card": {
+            "type": "custom:bubble-card",
+            "card_type": "button",
+            "button_type": "name",
+            "name": "[[room_name]]",
+            "icon": "[[room_icon]]",
+            "show_icon": true,
+            "show_name": true,
+            "card_layout": "large-sub-buttons-grid",
+            "rows": 2,
+            "grid_options": {
+              "columns": 12,
+              "rows": 2
+            },
+            "card_mod": {
+              "style": ".bubble-sub-button-container {\n  grid-auto-flow: row !important;\n}\n"
+            },
+            "button_action": {
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "[[nav_hash]]"
+              }
+            },
+            "sub_button": [
+              {
+                "icon": "mdi:window-shutter-open",
+                "name": "Open",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "cover.open_cover",
+                  "target": {
+                    "area_id": "[[area_id]]"
+                  }
+                }
+              },
+              {
+                "entity": "[[entity_a]]",
+                "name": "[[entity_a_name]]",
+                "icon": "[[entity_a_icon]]",
+                "tap_action": {
+                  "action": "toggle"
+                }
+              },
+              {
+                "icon": "mdi:window-shutter",
+                "name": "Close",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "cover.close_cover",
+                  "target": {
+                    "area_id": "[[area_id]]"
+                  }
+                }
+              },
+              {
+                "entity": "[[entity_b]]",
+                "name": "[[entity_b_name]]",
+                "icon": "[[entity_b_icon]]",
+                "tap_action": {
+                  "action": "toggle"
+                }
+              },
+              {
+                "icon": "mdi:window-shutter-alert",
+                "name": "Shutter Position [[shutter_position]]%",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "script.shutters_script",
+                  "data": {
+                    "area": "[[room_name]]",
+                    "position": "[[shutter_position]]"
+                  }
+                }
+              },
+              {
+                "entity": "[[entity_c]]",
+                "name": "[[entity_c_name]]",
+                "icon": "[[entity_c_icon]]",
+                "tap_action": {
+                  "action": "toggle"
+                }
+              },
+              {
+                "icon": "mdi:lightbulb-group-off",
+                "name": "Lights Off",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "script.area_lights_off",
+                  "data": {
+                    "area": "[[room_name]]"
+                  }
+                }
+              },
+              {
+                "entity": "[[entity_d]]",
+                "name": "[[entity_d_name]]",
+                "icon": "[[entity_d_icon]]",
+                "tap_action": {
+                  "action": "toggle"
+                }
+              }
+            ]
+          }
+        },
+        "room_strip_no_shutters": {
+          "card": {
+            "type": "custom:bubble-card",
+            "card_type": "button",
+            "button_type": "name",
+            "name": "[[room_name]]",
+            "icon": "[[room_icon]]",
+            "show_icon": true,
+            "show_name": true,
+            "card_layout": "large-sub-buttons-grid",
+            "rows": 1,
+            "grid_options": {
+              "columns": 4,
+              "rows": 1
+            },
+            "sub_button": [
+              {
+                "icon": "mdi:lightbulb-group-off",
+                "name": "Lights Off",
+                "tap_action": {
+                  "action": "call-service",
+                  "service": "script.area_lights_off",
+                  "data": {
+                    "area": "[[room_name]]"
+                  }
+                }
+              },
+              {
+                "entity": "[[entity_a]]",
+                "name": "[[entity_a_name]]",
+                "icon": "[[entity_a_icon]]",
+                "tap_action": {
+                  "action": "toggle"
+                }
+              },
+              {
+                "entity": "[[entity_b]]",
+                "name": "[[entity_b_name]]",
+                "icon": "[[entity_b_icon]]",
+                "tap_action": {
+                  "action": "toggle"
+                }
+              },
+              {
+                "entity": "[[entity_c]]",
+                "name": "[[entity_c_name]]",
+                "icon": "[[entity_c_icon]]",
+                "tap_action": {
+                  "action": "toggle"
+                }
+              },
+              {
+                "entity": "[[entity_d]]",
+                "name": "[[entity_d_name]]",
+                "icon": "[[entity_d_icon]]",
+                "tap_action": {
+                  "action": "toggle"
+                }
+              }
+            ]
+          }
+        },
+        "room_popup_bubble_auto_area": {
+          "default": {
+            "grid_cols": 1,
+            "extra_cards": ""
+          },
+          "card": {
+            "type": "vertical-stack",
+            "cards": [
+              {
+                "type": "custom:bubble-card",
+                "card_type": "pop-up",
+                "hash": "[[nav_hash]]",
+                "name": "[[room_name]]",
+                "icon": "[[room_icon]]",
+                "button_type": "name"
+              },
+              {
+                "type": "custom:auto-entities",
+                "card": {
+                  "type": "grid",
+                  "columns": "[[grid_cols]]",
+                  "square": false
+                },
+                "card_param": "cards",
+                "filter": {
+                  "include": [
+                    {
+                      "domain": "light",
+                      "area": "[[area_name]]",
+                      "options": {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "this.entity_id"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "custom:auto-entities",
+                "card": {
+                  "type": "grid",
+                  "columns": "[[grid_cols]]",
+                  "square": false
+                },
+                "card_param": "cards",
+                "filter": {
+                  "include": [
+                    {
+                      "domain": "cover",
+                      "area": "[[area_name]]",
+                      "options": {
+                        "type": "custom:mushroom-cover-card",
+                        "entity": "this.entity_id",
+                        "show_buttons_control": true,
+                        "show_position_control": true
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "views": [
+        {
+          "title": "Home",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:decluttering-card",
+                  "template": "room_strip_with_shutters",
+                  "variables": [
+                    {
+                      "room_name": "Living Room"
+                    },
+                    {
+                      "shutter_position": 10
+                    },
+                    {
+                      "area_id": "salon"
+                    },
+                    {
+                      "nav_hash": "#living-room"
+                    },
+                    {
+                      "room_icon": "mdi:sofa"
+                    },
+                    {
+                      "entity_a": "light.living_room_center"
+                    },
+                    {
+                      "entity_a_name": "Spotlights"
+                    },
+                    {
+                      "entity_a_icon": "mdi:chandelier"
+                    },
+                    {
+                      "entity_b": "light.living_room_tv_lights"
+                    },
+                    {
+                      "entity_b_name": "TV Lights"
+                    },
+                    {
+                      "entity_b_icon": "mdi:wall-sconce-flat-variant"
+                    },
+                    {
+                      "entity_c": "light.living_room_corner"
+                    },
+                    {
+                      "entity_c_name": "Corner Lights"
+                    },
+                    {
+                      "entity_c_icon": "mdi:vanity-light"
+                    },
+                    {
+                      "entity_d": "media_player.smart_tv_pro_2"
+                    },
+                    {
+                      "entity_d_name": "TV"
+                    },
+                    {
+                      "entity_d_icon": "mdi:television"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:decluttering-card",
+                  "template": "room_strip_with_shutters",
+                  "variables": [
+                    {
+                      "room_name": "Kitchen"
+                    },
+                    {
+                      "shutter_position": 28
+                    },
+                    {
+                      "area_id": "kitchen"
+                    },
+                    {
+                      "nav_hash": "#kitchen"
+                    },
+                    {
+                      "room_icon": "mdi:fridge"
+                    },
+                    {
+                      "entity_b": "light.kitchen_lights"
+                    },
+                    {
+                      "entity_b_name": "Spotlights"
+                    },
+                    {
+                      "entity_b_icon": "mdi:chandelier"
+                    },
+                    {
+                      "entity_c": "light.island_lights"
+                    },
+                    {
+                      "entity_c_name": "Island Lights"
+                    },
+                    {
+                      "entity_c_icon": "mdi:island"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:decluttering-card",
+                  "template": "room_strip_with_shutters",
+                  "variables": [
+                    {
+                      "room_name": "Dining Room"
+                    },
+                    {
+                      "shutter_position": 15
+                    },
+                    {
+                      "area_id": "dining"
+                    },
+                    {
+                      "nav_hash": "#dining-room"
+                    },
+                    {
+                      "room_icon": "mdi:silverware"
+                    },
+                    {
+                      "entity_a": "light.dining_room_pergola_side_lights"
+                    },
+                    {
+                      "entity_a_name": "Pergula Wall Light"
+                    },
+                    {
+                      "entity_a_icon": "mdi:wall-sconce-flat"
+                    },
+                    {
+                      "entity_b": "light.dining_room"
+                    },
+                    {
+                      "entity_b_name": "Spotlights"
+                    },
+                    {
+                      "entity_b_icon": "mdi:chandelier"
+                    },
+                    {
+                      "entity_c": "light.dining_room_wall_light_left"
+                    },
+                    {
+                      "entity_c_name": "Wall Light Left"
+                    },
+                    {
+                      "entity_c_icon": "mdi:wall-sconce-flat"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:decluttering-card",
+                  "template": "room_strip_with_shutters",
+                  "variables": [
+                    {
+                      "room_name": "Office"
+                    },
+                    {
+                      "area_id": "room1"
+                    },
+                    {
+                      "shutter_position": 15
+                    },
+                    {
+                      "nav_hash": "#office"
+                    },
+                    {
+                      "room_icon": "mdi:desk"
+                    },
+                    {
+                      "entity_a": "light.office_spotlights"
+                    },
+                    {
+                      "entity_a_name": "Spotlights"
+                    },
+                    {
+                      "entity_a_icon": "mdi:vanity-light"
+                    },
+                    {
+                      "entity_b": "light.office_wall_light"
+                    },
+                    {
+                      "entity_b_name": "Wall Lights"
+                    },
+                    {
+                      "entity_b_icon": "mdi:wall-sconce-flat"
+                    },
+                    {
+                      "entity_c": "switch.office_fan"
+                    },
+                    {
+                      "entity_c_name": "Wall Lights"
+                    },
+                    {
+                      "entity_c_icon": "mdi:ceiling-fan"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:decluttering-card",
+                  "template": "room_strip_with_shutters",
+                  "variables": [
+                    {
+                      "room_name": "Entrance / Guest WC"
+                    },
+                    {
+                      "area_id": "entrance"
+                    },
+                    {
+                      "shutter_position": 15
+                    },
+                    {
+                      "nav_hash": "#entrance"
+                    },
+                    {
+                      "room_icon": "mdi:door-sliding"
+                    },
+                    {
+                      "entity_a": "light.entrance_spotlights"
+                    },
+                    {
+                      "entity_a_name": "Spotlights"
+                    },
+                    {
+                      "entity_a_icon": "mdi:light-recessed"
+                    },
+                    {
+                      "entity_b": "light.guest_bathroom"
+                    },
+                    {
+                      "entity_b_name": "Guest Bathroom"
+                    },
+                    {
+                      "entity_b_icon": "mdi:toilet"
+                    },
+                    {
+                      "entity_c": "light.entrance_lights"
+                    },
+                    {
+                      "entity_c_name": "Entrance Lights"
+                    },
+                    {
+                      "entity_c_icon": "mdi:wall-sconce"
+                    },
+                    {
+                      "entity_d": "light.corridor_entrance_light"
+                    },
+                    {
+                      "entity_d_name": "Wall Updowns"
+                    },
+                    {
+                      "entity_d_icon": "mdi:wall-sconce-flat"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:decluttering-card",
+                  "name": "test",
+                  "template": "room_popup_bubble_auto_area",
+                  "variables": [
+                    {
+                      "nav_hash": "#living-room"
+                    },
+                    {
+                      "room_name": "Living Room"
+                    },
+                    {
+                      "room_icon": "mdi:sofa"
+                    },
+                    {
+                      "grid_cols": 1
+                    },
+                    {
+                      "area_name": "Living Room"
+                    },
+                    {
+                      "extra_cards": "- type: custom:mushroom-entity-card\n  entity: \n"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:decluttering-card",
+                  "name": "test",
+                  "template": "room_popup_bubble_auto_area",
+                  "variables": [
+                    {
+                      "nav_hash": "#kitchen"
+                    },
+                    {
+                      "room_name": "Kitchen"
+                    },
+                    {
+                      "room_icon": "mdi:fridge"
+                    },
+                    {
+                      "grid_cols": 1
+                    },
+                    {
+                      "area_name": "Kitchen"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:decluttering-card",
+                  "name": "test",
+                  "template": "room_popup_bubble_auto_area",
+                  "variables": [
+                    {
+                      "nav_hash": "#dining-room"
+                    },
+                    {
+                      "room_name": "Dining Room"
+                    },
+                    {
+                      "room_icon": "mdi:silverware"
+                    },
+                    {
+                      "grid_cols": 2
+                    },
+                    {
+                      "area_name": "Dining Room"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:decluttering-card",
+                  "name": "test",
+                  "template": "room_popup_bubble_auto_area",
+                  "variables": [
+                    {
+                      "nav_hash": "#office"
+                    },
+                    {
+                      "room_name": "Office"
+                    },
+                    {
+                      "room_icon": "mdi:desk"
+                    },
+                    {
+                      "grid_cols": 1
+                    },
+                    {
+                      "area_name": "Office"
+                    },
+                    {
+                      "extra_cards": "- type: custom:mushroom-entity-card\n  entity: switch.office_fan\n"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:decluttering-card",
+                  "name": "test",
+                  "template": "room_popup_bubble_auto_area",
+                  "variables": [
+                    {
+                      "nav_hash": "#entrance"
+                    },
+                    {
+                      "room_name": "Entrance / Guest WC"
+                    },
+                    {
+                      "room_icon": "mdi:door-sliding"
+                    },
+                    {
+                      "grid_cols": 1
+                    },
+                    {
+                      "area_name": "Entrance"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "badges": [
+            {
+              "type": "entity",
+              "entity": "alarm_control_panel.risco_gry_blyyr_partition_0"
+            }
+          ],
+          "type": "sections",
+          "max_columns": 1,
+          "cards": []
+        }
+      ]
+    }
+  }
+}

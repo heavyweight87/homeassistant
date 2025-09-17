@@ -523,56 +523,59 @@
       - switch.gp9_shower_4
       - switch.gp9_shower_11
   mode: single
-- id: '1756734038839'
-  alias: נפח מסדרון
+- id: open_shutters_75
+  alias: Living Room Open Shutters 25% Automation
+  triggers: []
+  actions:
+  - target:
+      entity_id:
+      - cover.gp9_shutter_9
+      - cover.gp9_shutter
+      - cover.gp9_shutter_10
+      - cover.gp9_light_r_10
+    data:
+      position: 75
+    action: cover.set_cover_position
+  initial_state: true
+  mode: single
+- id: open_shutters_75
+  alias: Living Room Open Shutters 25% Automation
+  triggers: []
+  conditions: []
+  actions:
+  - target:
+      entity_id:
+      - cover.gp9_shutter_9
+      - cover.gp9_shutter
+      - cover.gp9_shutter_10
+      - cover.gp9_light_r_10
+    data:
+      position: 75
+    action: cover.set_cover_position
+  initial_state: true
+  mode: single
+- id: '1758143827859'
+  alias: Morning Shutters
   description: ''
   triggers:
-  - trigger: state
-    entity_id:
-    - binary_sensor.npkh_tqshvrt
-    to: 'off'
-    for:
-      hours: 0
-      minutes: 20
-      seconds: 0
+  - trigger: time
+    at: 06:00:00
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+    - sun
   conditions: []
   actions:
-  - action: switch.turn_off
+  - action: cover.set_cover_position
     metadata: {}
-    data: {}
+    data:
+      position: 18
     target:
-      entity_id:
-      - switch.gp3_4shower_6
-      - switch.gp3_4shower
-  mode: single
-- id: open_shutters_75
-  alias: Living Room Open Shutters 25% Automation
-  triggers: []
-  actions:
-  - target:
-      entity_id:
-      - cover.gp9_shutter_9
-      - cover.gp9_shutter
-      - cover.gp9_shutter_10
-      - cover.gp9_light_r_10
-    data:
-      position: 75
-    action: cover.set_cover_position
-  initial_state: true
-  mode: single
-- id: open_shutters_75
-  alias: Living Room Open Shutters 25% Automation
-  triggers: []
-  conditions: []
-  actions:
-  - target:
-      entity_id:
-      - cover.gp9_shutter_9
-      - cover.gp9_shutter
-      - cover.gp9_shutter_10
-      - cover.gp9_light_r_10
-    data:
-      position: 75
-    action: cover.set_cover_position
-  initial_state: true
+      area_id:
+      - salon
+      - dining
   mode: single
